@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wortschatz</title>
+<meta name="description" content="لغت آلمانی و انگلیسی با معنی فارسی، جمله، تلفظ و مرور فاصله‌دار">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f3a68">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wortschatz">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#15171c,#eceef2);--mute:light-dark(#5d6470,#a3aab6);--line:light-dark(#e2e5ea,#2b2e35);--card:light-dark(#f4f5f7,#1b1d22);--top:#15171c;--der:light-dark(#1f5fc4,#79a9ff);--die:light-dark(#c92f35,#ff8080);--das:light-dark(#13804a,#55d08f);--mix:light-dark(#7a4fc4,#b69bff);--good:light-dark(#13804a,#55d08f);--bad:light-dark(#c92f35,#ff8080);--uk:light-dark(#012169,#9db4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Vazirmatn,Tahoma,system-ui,sans-serif;overflow-x:clip;padding-bottom:76px}
+.de,.en{font-family:Barlow,"Segoe UI",system-ui,sans-serif;direction:ltr;unicode-bidi:isolate}
+.ipa{font-family:"Segoe UI","Lucida Sans Unicode",system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;color:var(--mute)}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:8px 14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--der);outline-offset:2px}
+button.main{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.mute{color:var(--mute)}.small{font-size:14px}
+.art-der{color:var(--der)}.art-die{color:var(--die)}.art-das{color:var(--das)}.art-mix{color:var(--mix)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{background:var(--top);color:#fff}
+#top .wrap{display:flex;align-items:center;gap:12px;padding-block:12px;flex-wrap:wrap}
+#top h1{margin:0;font:700 26px/1.05 Barlow,system-ui,sans-serif;letter-spacing:.2px}
+#top .sub{font-size:13px;color:#c9ced8}
+#decksw{display:flex;background:#2a2d35;border-radius:12px;padding:3px;gap:3px}
+#decksw button{min-height:38px;border:0;background:none;color:#c9ced8;padding:4px 14px;border-radius:9px;font:600 15px Barlow,system-ui,sans-serif}
+#decksw button[aria-pressed=true]{background:#fff;color:#15171c}
+#sync{margin-inline-start:auto;font-size:12px;padding:4px 10px;border-radius:99px;background:#2a2d35;color:#dfe3ea;white-space:nowrap}
+#sync.ok::before,#sync.local::before,#sync.error::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
+#sync.ok::before{background:#55d08f}#sync.local::before{background:#c9ced8}#sync.error::before{background:#ff8080}
+.trio{display:flex;height:6px}.trio i{flex:1}
+.trio.de i:nth-child(1){background:var(--der)}.trio.de i:nth-child(2){background:var(--die)}.trio.de i:nth-child(3){background:var(--das)}
+.trio.en i:nth-child(1){background:#012169}.trio.en i:nth-child(2){background:#fff}.trio.en i:nth-child(3){background:#c8102e}
+</style>
+<header id="top">
+  <div class="wrap">
+    <div><h1 class="de">Wortschatz</h1><div class="sub">آلمانی · انگلیسی · فارسی</div></div>
+    <div id="decksw" role="group" aria-label="زبان"><button data-deck="de" aria-pressed="true">Deutsch</button><button data-deck="en" aria-pressed="false">English</button></div>
+    <span id="sync" class="local">در حال آماده‌سازی</span>
+  </div>
+  <div class="trio de" id="trio" aria-hidden="true"><i></i><i></i><i></i></div>
+</header>
+
+<style>
+#loading{padding:40px 0;text-align:center}
+.bar{height:8px;background:var(--card);border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--ink);width:0}
+</style>
+<div id="loading" class="wrap"><p id="load-msg">در حال بارگذاری واژه‌ها…</p><div class="bar"><i id="load-bar"></i></div></div>
+
+<style>
+.view{padding-block:20px}
+.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block:8px 16px}
+.big{background:var(--card);border-radius:18px;padding:18px}
+.big b{display:block;font:700 52px/1 Barlow,Vazirmatn,sans-serif}
+.big span{font-size:15px;color:var(--mute)}
+#start{width:100%;min-height:60px;font-size:19px}
+.done{background:var(--card);border-radius:18px;padding:18px;text-align:center}
+h2{font-size:20px;margin:28px 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tiles.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tiles button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px;text-align:start;background:var(--card);border:0;min-height:88px}
+.tiles button b{font:700 18px/1.2 Barlow,Vazirmatn,sans-serif}
+.tiles button>span{font-size:13px;color:var(--mute)}
+.wide{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:start;background:var(--card);border:0;padding:14px 16px;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stats div{border-top:3px solid var(--ink);padding-top:8px}
+.stats b{display:block;font:700 26px/1.1 Barlow,Vazirmatn,sans-serif}
+.stats span{font-size:13px;color:var(--mute)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:110px;margin-top:8px}
+.week div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;color:var(--mute)}
+.week i{display:block;width:100%;background:var(--ink);border-radius:6px 6px 0 0;min-height:2px}
+#auto-note{margin-top:8px}
+@media(max-width:480px){.tiles{grid-template-columns:minmax(0,1fr)}.tiles.two{grid-template-columns:minmax(0,1fr)}.tiles button{min-height:64px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main>
+<section id="v-today" class="view wrap" hidden>
+  <div class="hero">
+    <div class="big"><b id="n-due">۰</b><span>مرور امروز</span></div>
+    <div class="big"><b id="n-new">۰</b><span>لغت جدید امروز</span></div>
+  </div>
+  <button id="start" class="main">شروع مرور</button>
+  <div id="today-done" class="done" hidden><b>مرور امروز تمام شد.</b><div class="mute small">فردا کارت‌های بیشتری می‌رسد. تا آن موقع می‌توانی یکی از تمرین‌های سریع را بزنی.</div></div>
+  <p id="auto-note" class="mute small"></p>
+  <h2>تمرین سریع</h2>
+  <div class="tiles" id="tiles"></div>
+  <button id="to-triage" class="wide"><span><b>کدام‌ها را بلدی؟</b><br><span class="mute small">لغت‌هایی را که هنوز بلدی با یک ضربه کنار بگذار.</span></span><span id="n-unseen" class="mute small"></span></button>
+  <h2>پیشرفت</h2>
+  <div class="stats">
+    <div><b id="s-learned">۰</b><span>در حال یادگیری</span></div>
+    <div><b id="s-known">۰</b><span>بلد بودم</span></div>
+    <div><b id="s-streak">۰</b><span>روز پشت سر هم</span></div>
+    <div><b id="s-acc">–</b><span>درست در ۷ روز</span></div>
+  </div>
+  <div class="week" id="week" aria-label="مرورهای ۷ روز گذشته"></div>
+  <p class="mute small">مرورهای ۷ روز گذشته</p>
+</section>
+
+<style>
+#v-review{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;overflow:auto}
+#v-review[hidden]{display:none}
+.rbar{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.rbar .prog{flex:1;text-align:center;font-size:14px;color:var(--mute)}
+.stage{flex:1;width:100%;max-width:720px;margin:0 auto;padding:20px 16px;display:flex;flex-direction:column;gap:14px}
+.pos{font-size:13px;color:var(--mute)}
+.word{font:600 40px/1.15 Barlow,Vazirmatn,sans-serif;margin:4px 0}
+.word .art{font-weight:700}
+.word + .ipa{font-size:18px;margin-top:-8px}
+.sent{font-size:19px;line-height:1.5}
+.sent b{color:var(--uk);font-weight:700}
+.say{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:50%;vertical-align:middle}
+.say svg{width:20px;height:20px}
+.gram{background:var(--card);border-radius:12px;padding:10px 14px;font-size:17px}
+.gram small{display:block;font:13px Vazirmatn,sans-serif;color:var(--mute);direction:rtl}
+.gnote{border-inline-start:4px solid var(--uk);background:var(--card);border-radius:0 12px 12px 0;padding:10px 14px;font-size:16px}
+.gnote .tag{display:block}
+.lang{border-top:1px solid var(--line);padding-top:12px}
+.tag{font-size:12px;color:var(--mute)}
+.lang .m{font-size:22px;font-weight:600}
+.lang .s{font-size:17px;color:var(--mute)}
+.fa .m{font-size:21px}
+.grades{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px 16px}
+.grades .row{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.grades button{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px;min-height:60px}
+.grades button small{font-size:12px;color:var(--mute)}
+.g1{border-color:var(--bad)!important}.g3{border-color:var(--good)!important}
+#reveal{width:100%;max-width:720px;margin:0 auto;display:block;min-height:60px;font-size:18px}
+.custom-note{font-size:15px;color:var(--mute)}
+</style>
+<section id="v-review" hidden>
+  <div class="rbar">
+    <button id="r-close" aria-label="بستن">بستن</button>
+    <div class="prog" id="r-prog"></div>
+    <button id="r-undo" disabled>برگرد</button>
+  </div>
+  <div class="stage" id="r-card"></div>
+  <div class="grades" id="r-foot"></div>
+</section>
+
+<style>
+.dq{background:var(--card);border-radius:18px;padding:22px 18px;text-align:center}
+.dq .word{font-size:38px}
+.dq .hint{color:var(--mute)}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts button{min-height:56px;font:600 19px/1.2 Barlow,Vazirmatn,sans-serif}
+.opts button.ok{background:var(--good);color:#fff;border-color:var(--good)}
+.opts button.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.dfoot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#d-explain{min-height:28px;margin-top:12px;font-size:18px}
+</style>
+<section id="v-drill" class="view wrap" hidden>
+  <div class="seg" role="group" aria-label="نوع تمرین" id="d-seg"></div>
+  <div class="dq">
+    <div class="pos" id="d-q"></div>
+    <div class="word" id="d-word"></div>
+    <div class="hint" id="d-hint"></div>
+    <div class="opts" id="d-opts"></div>
+    <div id="d-explain"></div>
+  </div>
+  <div class="dfoot"><span id="d-score" class="mute"></span><button id="d-next" class="main">بعدی</button></div>
+  <p class="mute small">اشتباه‌ها یادداشت می‌شوند و در تمرین‌های بعدی بیشتر تکرار می‌شوند.</p>
+  <button id="to-triage2" class="wide"><span><b>کدام‌ها را بلدی؟</b><br><span class="mute small">لغت‌های دیده‌نشده را مرتب کن.</span></span><span class="mute small">←</span></button>
+</section>
+
+<style>
+#v-triage .dq{text-align:start}
+#v-triage .tri{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+#v-triage .tri button{min-height:60px;font-size:18px}
+#t-know{border-color:var(--good)}#t-learn{border-color:var(--der)}
+</style>
+<section id="v-triage" class="view wrap" hidden>
+  <div class="rbar" style="padding-inline:0;border:0"><button id="t-back">بازگشت</button><div class="prog" id="t-prog"></div><button id="t-undo" disabled>برگرد</button></div>
+  <div class="dq" id="t-card"></div>
+  <div class="tri"><button id="t-know">بلدم</button><button id="t-learn">یاد بگیرم</button></div>
+  <button id="t-skip" class="wide" style="justify-content:center">رد کن، بعداً</button>
+  <p class="mute small" id="t-help"></p>
+</section>
+
+<style>
+.filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px}
+#dict-list{list-style:none;margin:14px 0 0;padding:0}
+#dict-list li{border-bottom:1px solid var(--line)}
+#dict-list button{width:100%;border:0;border-radius:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:start;padding:10px 4px;background:none}
+#dict-list .de,#dict-list .en{font-size:19px;font-weight:600}
+#dict-list .mean{grid-column:1;font-size:14px;color:var(--mute)}
+.chip{grid-row:1/3;grid-column:2;align-self:center;font-size:12px;border-radius:99px;padding:2px 10px;background:var(--card);color:var(--mute)}
+.chip.c1,.chip.c3{background:light-dark(#fff1d6,#3a2f17);color:light-dark(#7a5200,#f4cf7a)}
+.chip.c2{background:light-dark(#e2f4ea,#173a26);color:var(--good)}
+.chip.ck{background:light-dark(#e6eefc,#18263f);color:var(--der)}
+#dict-more{width:100%;margin-top:12px}
+</style>
+<section id="v-dict" class="view wrap" hidden>
+  <div class="filters">
+    <input id="q" type="search" placeholder="جست‌وجو" autocomplete="off">
+    <select id="qpos" aria-label="فیلتر"></select>
+  </div>
+  <p class="mute small" id="dict-count"></p>
+  <ul id="dict-list"></ul>
+  <button id="dict-more" hidden>بیشتر نشان بده</button>
+</section>
+
+<style>
+.form{display:grid;gap:10px;background:var(--card);border-radius:18px;padding:16px}
+.form label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+#mine-list{list-style:none;padding:0;margin:14px 0}
+#mine-list li{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+#mine-list li div{flex:1}
+</style>
+<section id="v-mine" class="view wrap" hidden>
+  <p>لغت یا اصطلاحی را که سر کار، در جلسه یا پادکست شنیدی اینجا اضافه کن. با همان زمان‌بندی مرور می‌شود و سقف روزانه ندارد.</p>
+  <form class="form" id="mine-form">
+    <div class="two">
+      <label>زبان<select id="c-lang"><option value="en">English</option><option value="de">Deutsch</option></select></label>
+      <label>واژه یا عبارت<input id="c-front" required dir="ltr" placeholder="run something by someone"></label>
+    </div>
+    <label>معنی (فارسی یا انگلیسی ساده)<input id="c-back" required placeholder="نظر کسی را درباره‌ی چیزی پرسیدن"></label>
+    <label>جمله‌ی نمونه<input id="c-sent" dir="ltr" placeholder="Could you run that by me again?"></label>
+    <label>یادداشت (اختیاری)<input id="c-note" placeholder="کجا شنیدم، لهجه، …"></label>
+    <button class="main" type="submit">افزودن کارت</button>
+  </form>
+  <h2 id="mine-h">کارت‌های من</h2>
+  <ul id="mine-list"></ul>
+</section>
+
+<style>
+.prefs{display:grid;gap:4px}
+.pref{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.pref>span{flex:1}
+.pref small{display:block;color:var(--mute);font-size:13px}
+.pref select,.pref input[type=number]{width:auto;min-width:110px}
+.pref input[type=checkbox]{width:24px;height:24px}
+.posbox{display:flex;flex-wrap:wrap;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}
+.posbox label{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:99px;padding:6px 12px;font-size:14px}
+.posbox input{width:18px;height:18px}
+#backup{width:100%;min-height:90px;font-size:13px;direction:ltr}
+</style>
+<section id="v-prefs" class="view wrap" hidden>
+  <h2 style="margin-top:0">مشترک</h2>
+  <div class="prefs">
+    <label class="pref"><span>خواندن خودکار تلفظ<small>وقتی کارت جدید باز می‌شود</small></span><input id="p-auto" type="checkbox"></label>
+    <label class="pref"><span>سرعت تلفظ</span><select id="p-rate"><option value="0.8">آهسته</option><option value="0.9">کمی آهسته</option><option value="1">عادی</option></select></label>
+    <label class="pref"><span>منبع تمرین‌ها<small>«خوانده‌ها» یعنی لغت‌هایی که مرور کرده‌ای</small></span><select id="p-src"><option value="all">همه‌ی لغت‌ها</option><option value="seen">فقط خوانده‌ها</option></select></label>
+  </div>
+  <h2>Deutsch</h2>
+  <div class="prefs">
+    <label class="pref"><span>تنظیم خودکار تعداد لغت جدید<small>بین ۸ تا ۲۰، بسته به درصد درست و حجم مرور</small></span><input id="p-deauto" type="checkbox"></label>
+    <label class="pref"><span>لغت جدید در روز<small id="p-new-note">وقتی حالت خودکار خاموش است</small></span><input id="p-new" type="number" min="0" max="100" step="1"></label>
+    <label class="pref"><span>کارت برعکس<small>بعد از یادگرفتن، فارسی و انگلیسی را ببین و آلمانی را بگو</small></span><input id="p-rev" type="checkbox"></label>
+    <label class="pref"><span>ترتیب لغت‌های جدید<small>ترتیب کتاب موضوعی است</small></span><select id="p-order"><option value="book">ترتیب کتاب</option><option value="mix">تصادفی</option></select></label>
+    <label class="pref"><span>نمایش انگلیسی در جواب</span><input id="p-en" type="checkbox"></label>
+    <label class="pref"><span>نمایش فارسی در جواب</span><input id="p-fa" type="checkbox"></label>
+    <div><div class="pref" style="border:0"><span>نوع لغت‌های جدید<small>مثلاً فقط اسم و فعل</small></span></div><div class="posbox" id="p-pos"></div></div>
+  </div>
+  <h2>English</h2>
+  <div class="prefs">
+    <label class="pref"><span>تنظیم خودکار تعداد لغت جدید<small id="p-enauto-note">بین ۱۰ تا ۳۰، بسته به درصد درست و حجم مرور</small></span><input id="p-enauto" type="checkbox"></label>
+    <label class="pref"><span>لغت جدید در روز<small>وقتی حالت خودکار خاموش است</small></span><input id="p-ennew" type="number" min="0" max="100" step="1"></label>
+    <label class="pref"><span>کارت برعکس<small>بعد از یادگرفتن، فارسی را ببین و انگلیسی را بگو</small></span><input id="p-enrev" type="checkbox"></label>
+    <div><div class="pref" style="border:0"><span>سطح لغت‌های جدید<small>لغت‌ها بعد از ۳۳۰ کارت آماده، به ترتیب پرکاربردی می‌آیند. «کدام‌ها را بلدی؟» هم همین سطح‌ها را نشان می‌دهد.</small></span></div><div class="posbox" id="p-enlv"></div></div>
+    <div class="pref"><span>لغت‌هایی که «یاد بگیرم» زدی و هنوز معنی ندارند<small id="p-wait-note"></small></span><button id="b-wait">کپی فهرست</button></div>
+  </div>
+  <h2>پشتیبان</h2>
+  <p class="mute small">پیشرفتت فقط روی همین دستگاه و همین مرورگر ذخیره می‌شود. هر چند وقت یک بار «ذخیرهٔ فایل پشتیبان» را بزن. برای بردن پیشرفت به دستگاه دیگر، همان فایل را آنجا با «باز کردن فایل پشتیبان» بازگردانی کن. می‌توانی متن پشتیبان را هم کپی کنی و در کادر زیر بچسبانی.</p>
+  <div class="two" style="margin-bottom:8px"><button id="b-file">ذخیرهٔ فایل پشتیبان</button><button id="b-open">باز کردن فایل پشتیبان</button></div>
+  <input id="b-input" type="file" accept=".json,application/json,text/plain" hidden>
+  <textarea id="backup" spellcheck="false"></textarea>
+  <div class="two" style="margin-top:8px"><button id="b-copy">کپی پشتیبان</button><button id="b-load">بازگردانی</button></div>
+  <h2>شروع از نو</h2>
+  <button id="b-reset" style="border-color:var(--bad);color:var(--bad)">پاک کردن همه‌ی پیشرفت این زبان</button>
+</section>
+</main>
+
+<style>
+#tabs{position:fixed;bottom:0;inset-inline:0;background:var(--bg);border-top:1px solid var(--line);z-index:10}
+#tabs .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 4px}
+#tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;color:var(--mute);text-decoration:none;font-size:12px}
+#tabs a svg{width:22px;height:22px}
+#tabs a[aria-current=page]{color:var(--ink);font-weight:700}
+#sheet{position:fixed;inset:0;background:rgb(0 0 0 / .45);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+#sheet[hidden]{display:none}
+#sheet .box{background:var(--bg);width:100%;max-width:720px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px 24px;display:flex;flex-direction:column;gap:12px}
+#sheet .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+#toast{position:fixed;bottom:84px;inset-inline:16px;margin:auto;max-width:420px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;text-align:center;z-index:40}
+</style>
+<nav id="tabs" aria-label="بخش‌ها"><div class="wrap">
+  <a href="#today" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>امروز</a>
+  <a href="#drill" data-tab="drill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>تمرین</a>
+  <a href="#dict" data-tab="dict"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/></svg>لغت‌نامه</a>
+  <a href="#mine" data-tab="mine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>کارت‌های من</a>
+  <a href="#prefs" data-tab="prefs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>تنظیمات</a>
+</div></nav>
+<div id="sheet" hidden><div class="box" id="sheet-box" role="dialog" aria-modal="true"></div></div>
+<div id="toast" hidden role="status"></div>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fa = n => Number(n).toLocaleString('fa-IR');
+const nowSec = () => Math.floor(Date.now() / 1000);
+const dayNum = (d = new Date()) => Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5);
+const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const endOfToday = () => { const d = new Date(); d.setHours(24, 0, 0, 0); return Math.floor(d.getTime() / 1000); };
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+let toastT;
+const toast = msg => { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2600); };
+const SPEAK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg>';
+const POSNAME = {n:'اسم', v:'فعل', a:'صفت', d:'قید', p:'ضمیر', z:'عدد', r:'حرف اضافه', k:'حرف ربط', x:'عبارت'};
+const ENPOS = {n:'اسم', v:'فعل', adj:'صفت', adv:'قید', phrase:'عبارت', phr:'عبارت', phrasal:'فعل چندکلمه‌ای', phv:'فعل چندکلمه‌ای', idiom:'اصطلاح', idm:'اصطلاح', prep:'حرف اضافه', conj:'حرف ربط', pron:'ضمیر', det:'حرف تعریف', num:'عدد', excl:'صوت', abbr:'کوته‌نوشت', pn:'اسم خاص'};
+const enPos = p => String(p || '').split('/').map(x => ENPOS[x] || x).join(' / ');
+const TAGNAME = {gen:'عمومی', col:'هم‌آیند', biz:'کسب‌وکار', eng:'مهندسی', aca:'آکادمیک'};
+/* irregular verbs for the English drill: base, past, past participle, Persian */
+const IRR = [["arise","arose","arisen","پدید آمدن"],["bear","bore","borne","تحمل کردن"],["beat","beat","beaten","شکست دادن"],["become","became","become","شدن"],["begin","began","begun","شروع کردن"],["bend","bent","bent","خم کردن"],["bet","bet","bet","شرط بستن"],["bind","bound","bound","بستن؛ مقید کردن"],["bite","bit","bitten","گاز گرفتن"],["bleed","bled","bled","خونریزی کردن"],["blow","blew","blown","وزیدن؛ دمیدن"],["break","broke","broken","شکستن"],["breed","bred","bred","پرورش دادن"],["bring","brought","brought","آوردن"],["build","built","built","ساختن"],["burst","burst","burst","ترکیدن"],["buy","bought","bought","خریدن"],["cast","cast","cast","ریخته‌گری کردن؛ انداختن"],["catch","caught","caught","گرفتن"],["choose","chose","chosen","انتخاب کردن"],["cling","clung","clung","چسبیدن"],["come","came","come","آمدن"],["cost","cost","cost","هزینه داشتن"],["creep","crept","crept","خزیدن"],["cut","cut","cut","بریدن"],["deal","dealt","dealt","سروکار داشتن"],["dig","dug","dug","کندن"],["draw","drew","drawn","کشیدن"],["drink","drank","drunk","نوشیدن"],["drive","drove","driven","راندن"],["eat","ate","eaten","خوردن"],["fall","fell","fallen","افتادن"],["feed","fed","fed","تغذیه کردن"],["feel","felt","felt","احساس کردن"],["fight","fought","fought","جنگیدن"],["find","found","found","پیدا کردن"],["flee","fled","fled","فرار کردن"],["fling","flung","flung","پرت کردن"],["fly","flew","flown","پرواز کردن"],["forbid","forbade","forbidden","ممنوع کردن"],["foresee","foresaw","foreseen","پیش‌بینی کردن"],["forget","forgot","forgotten","فراموش کردن"],["forgive","forgave","forgiven","بخشیدن"],["freeze","froze","frozen","یخ زدن"],["give","gave","given","دادن"],["grind","ground","ground","آسیاب کردن؛ سنگ زدن"],["grow","grew","grown","رشد کردن"],["hang","hung","hung","آویزان کردن"],["hide","hid","hidden","پنهان کردن"],["hit","hit","hit","زدن"],["hold","held","held","نگه داشتن"],["hurt","hurt","hurt","آسیب زدن"],["keep","kept","kept","نگه داشتن"],["know","knew","known","دانستن"],["lay","laid","laid","گذاشتن؛ خواباندن"],["lead","led","led","رهبری کردن"],["leave","left","left","ترک کردن"],["lend","lent","lent","قرض دادن"],["lie","lay","lain","دراز کشیدن"],["lose","lost","lost","از دست دادن"],["mean","meant","meant","معنی دادن"],["meet","met","met","ملاقات کردن"],["mislead","misled","misled","گمراه کردن"],["mistake","mistook","mistaken","اشتباه گرفتن"],["overcome","overcame","overcome","غلبه کردن"],["overtake","overtook","overtaken","سبقت گرفتن"],["overthrow","overthrew","overthrown","سرنگون کردن"],["pay","paid","paid","پرداختن"],["ride","rode","ridden","سوار شدن"],["ring","rang","rung","زنگ زدن"],["rise","rose","risen","بالا رفتن"],["run","ran","run","دویدن؛ اداره کردن"],["seek","sought","sought","جست‌وجو کردن"],["sell","sold","sold","فروختن"],["send","sent","sent","فرستادن"],["set","set","set","تنظیم کردن"],["shake","shook","shaken","تکان دادن"],["shed","shed","shed","ریختن؛ کنار گذاشتن"],["shine","shone","shone","درخشیدن"],["shoot","shot","shot","شلیک کردن"],["shrink","shrank","shrunk","جمع شدن؛ کوچک شدن"],["shut","shut","shut","بستن"],["sink","sank","sunk","غرق شدن"],["slide","slid","slid","سُر خوردن"],["sling","slung","slung","پرتاب کردن؛ آویختن"],["speak","spoke","spoken","صحبت کردن"],["spend","spent","spent","خرج کردن"],["spin","spun","spun","چرخیدن"],["split","split","split","تقسیم کردن؛ شکافتن"],["spread","spread","spread","پخش کردن"],["spring","sprang","sprung","جهیدن"],["stand","stood","stood","ایستادن"],["steal","stole","stolen","دزدیدن"],["stick","stuck","stuck","چسباندن"],["sting","stung","stung","نیش زدن"],["stride","strode","stridden","گام‌های بلند برداشتن"],["strike","struck","struck","ضربه زدن؛ اعتصاب کردن"],["strive","strove","striven","تلاش کردن"],["swear","swore","sworn","سوگند خوردن"],["sweep","swept","swept","جارو کردن"],["swell","swelled","swollen","متورم شدن"],["swing","swung","swung","تاب خوردن"],["take","took","taken","گرفتن؛ بردن"],["teach","taught","taught","درس دادن"],["tear","tore","torn","پاره کردن"],["think","thought","thought","فکر کردن"],["throw","threw","thrown","پرتاب کردن"],["thrust","thrust","thrust","هل دادن"],["tread","trod","trodden","پا گذاشتن"],["undergo","underwent","undergone","متحمل شدن"],["undertake","undertook","undertaken","بر عهده گرفتن"],["uphold","upheld","upheld","حفظ کردن؛ تأیید کردن"],["wake","woke","woken","بیدار شدن"],["wear","wore","worn","پوشیدن؛ فرسودن"],["weave","wove","woven","بافتن"],["wind","wound","wound","پیچیدن؛ کوک کردن"],["withdraw","withdrew","withdrawn","پس گرفتن؛ کنار کشیدن"],["withhold","withheld","withheld","خودداری کردن از دادن"],["withstand","withstood","withstood","تاب آوردن"],["wring","wrung","wrung","چلاندن"],["write","wrote","written","نوشتن"]];
+
+/* ---------- state ---------- */
+const DEFAULTS = {newPerDay: 10, rev: false, order: 'book', auto: false, rate: 0.9, en: true, fa: true, src: 'all', pos: ['n','v','a','d','p','z','r','k','x'], t: 0,
+  deck: 'de', deAuto: false, deCur: 10, deAdj: 0, enNew: 20, enAuto: true, enCur: 20, enAdj: 0, enRev: false, enLv: ['B2', 'C1']};
+const DRILL0 = () => ({a: {}, p: {}, v: {}, i: {}, m: {}});
+const S = {cards: {}, settings: {...DEFAULTS}, log: {d: {}, e: {}}, drill: DRILL0(), prio: {ids: [], e: [], t: 0}, custom: {}};
+let W = [], byId = new Map(), EW = [], EById = new Map(), ECONT = [];
+const LS = 'wortschatz-v1';
+const deck = () => S.settings.deck === 'en' ? 'en' : 'de';
+
+/* ---------- FSRS-4.5 scheduler (default parameters) ---------- */
+const P = [0.4872, 1.4003, 3.7145, 13.8206, 5.1618, 1.2298, 0.8975, 0.031, 1.6474, 0.1367, 1.0461, 2.1072, 0.0793, 0.3246, 1.587, 0.2272, 2.8755];
+const DECAY = -0.5, FACTOR = 19 / 81, RET = 0.9;
+const clampD = d => Math.min(10, Math.max(1, d));
+const D0 = g => clampD(P[4] - (g - 3) * P[5]);
+const nextD = (d, g) => clampD(P[7] * D0(3) + (1 - P[7]) * (d - P[6] * (g - 3)));
+const retr = (t, s) => Math.pow(1 + FACTOR * t / s, DECAY);
+const ivlDays = s => Math.min(36500, Math.max(1, Math.round(s / FACTOR * (Math.pow(RET, 1 / DECAY) - 1))));
+const sRecall = (d, s, r, g) => s * (1 + Math.exp(P[8]) * (11 - d) * Math.pow(s, -P[9]) * (Math.exp((1 - r) * P[10]) - 1) * (g === 2 ? P[15] : 1) * (g === 4 ? P[16] : 1));
+const sForget = (d, s, r) => Math.min(s, P[11] * Math.pow(d, -P[12]) * (Math.pow(s + 1, P[13]) - 1) * Math.exp((1 - r) * P[14]));
+const r2 = x => Math.round(x * 100) / 100;
+/* card = [state 0 new|1 learning|2 review|3 relearning, due(sec), S, D, reps, lapses, last(sec), introDay, modified(ms)]
+   introDay: day number when first studied; -1 marked known; -2 own card; -3 rated Easy on first sight (not counted in the daily limit) */
+const mod = c => c ? (c[8] || c[6] * 1000) : 0;
+const blank = () => [0, 0, 0, 0, 0, 0, nowSec(), null, Date.now()];
+const knownCard = () => { const now = nowSec(); return [2, now + 30 * 86400, 30, 3, 1, 0, now, -1, Date.now()]; };
+function schedule(c, g, now, custom) {
+  let [st, , s, d, reps, lapses, last, intro] = c && c[0] ? c : [0, 0, 0, 0, 0, 0, 0, null];
+  let sec;
+  if (!st) {
+    d = D0(g); s = P[g - 1]; intro = custom ? -2 : dayNum();
+    if (g === 4) { st = 2; sec = ivlDays(s) * 86400; } else { st = 1; sec = [60, 300, 600][g - 1]; }
+  } else if (st === 1 || st === 3) {
+    if (g < 3) sec = g === 1 ? 60 : 300;
+    else { st = 2; sec = (ivlDays(s) + (g === 4 ? 1 : 0)) * 86400; }
+  } else {
+    const r = retr(Math.max(0, (now - last) / 86400), s);
+    const nd = nextD(d, g);
+    if (g === 1) { s = sForget(d, s, r); lapses++; st = 3; sec = 600; }
+    else { s = sRecall(d, s, r, g); sec = ivlDays(s) * 86400; }
+    d = nd;
+  }
+  return [st, now + sec, r2(s), r2(d), reps + 1, lapses, now, intro, Date.now()];
+}
+function preview(c, now, custom) {
+  const out = [1, 2, 3, 4].map(g => schedule(c, g, now, custom));
+  if (c && c[0] === 2) {
+    const day = 86400, iv = o => Math.round((o[1] - now) / day);
+    if (iv(out[1]) >= iv(out[2])) out[1][1] = now + Math.max(1, iv(out[2]) - 1) * day;
+    if (iv(out[3]) <= iv(out[2])) out[3][1] = now + (iv(out[2]) + 1) * day;
+  }
+  return out;
+}
+const ivlText = secs => {
+  if (secs < 3600) return fa(Math.max(1, Math.round(secs / 60))) + ' دقیقه';
+  const d = Math.round(secs / 86400);
+  if (d < 1) return fa(Math.round(secs / 3600)) + ' ساعت';
+  if (d < 31) return fa(d) + ' روز';
+  if (d < 365) return fa(Math.round(d / 30)) + ' ماه';
+  return fa(r2(d / 365)) + ' سال';
+};
+
+/* ---------- words and card keys ---------- */
+/* German: f<id> forward, r<id> reverse · English: e<id> forward, y<id> reverse · own cards: u<id> */
+const idOf = k => +k.slice(1);
+const deckOf = k => 'fr'.includes(k[0]) ? 'de' : 'ey'.includes(k[0]) ? 'en' : ((S.custom[k.slice(1)] || {}).l === 'de' ? 'de' : 'en');
+const keyWord = k => 'fr'.includes(k[0]) ? byId.get(idOf(k)) : 'ey'.includes(k[0]) ? EById.get(idOf(k)) : null;
+const exists = k => k[0] === 'u' ? !!S.custom[k.slice(1)] : !!keyWord(k);
+const studyable = k => { if (k[0] === 'u') return !!S.custom[k.slice(1)]; const w = keyWord(k); return !!w && ('fr'.includes(k[0]) || !!w.f); };
+const artCls = a => a === 'der' ? 'der' : a === 'die' ? 'die' : a === 'das' ? 'das' : 'mix';
+const headHTML = w => w.p === 'n' && w.ar ? `<span class="art art-${artCls(w.ar)}">${esc(w.ar)}</span> ${esc(w.w)}` : esc(w.w);
+const headText = w => w.p === 'n' && w.ar ? `${w.ar} ${w.w}` : w.w;
+const auxWord = ax => ax === 's' ? 'ist' : ax === 'hs' ? 'hat/ist' : 'hat';
+function gramHTML(w) {
+  if (w.p === 'n') return w.pl ? `<span class="art-die">die</span> ${esc(w.pl)}<small>جمع</small>` : 'معمولاً بدون جمع<small>جمع</small>';
+  if (w.p === 'v') return `${esc(w.pt)} · ${esc(auxWord(w.ax))} ${esc(w.pp)}<small>Präteritum · Perfekt</small>`;
+  if (w.p === 'a' && w.g) return w.g[0] && !/nicht/.test(w.g[0]) ? `${esc(w.g[0])} · ${esc(w.g[1])}<small>تفضیلی · عالی</small>` : 'مقایسه‌پذیر نیست<small>صفت</small>';
+  if (w.g && w.g.length) return w.g.map(esc).join('<br>');
+  return '';
+}
+const STOP = new Set(['sth', 'sb', "sb's", 'a', 'an', 'the', 'to', 'of', 'in', 'on', 'with', 'for', 'at', 'be', 'into', 'up', 'off', 'by', 'as', 'out', 'your', 'and', 'it', 'not']);
+function hl(sentence, word) {
+  const toks = (word.toLowerCase().replace(/\(.*?\)/g, '').match(/[a-z'-]+/g) || []).filter(t => !STOP.has(t)).sort((a, b) => b.length - a.length);
+  let html = esc(sentence); const main = toks[0];
+  if (!main || main.length < 3) return html;
+  const stem = main.length > 5 ? main.slice(0, main.length - 2) : main;
+  return html.replace(new RegExp(`\\b(${stem.replace(/[-]/g, '\\-')}[a-z-]*)`, 'gi'), '<b>$1</b>');
+}
+const enLine = w => [w.lv, ...(w.t || []).map(t => TAGNAME[t] || t), w.p ? enPos(w.p) : ''].filter(Boolean).join(' · ');
+const ipaHTML = w => w.ipa ? `<div class="ipa">/${esc(w.ipa)}/</div>` : '';
+const enMeanHTML = w => `<div class="m">${esc(w.e)} ${sayBtn(w.e, 'en')}</div>${w.ei ? `<div class="ipa">/${esc(w.ei)}/</div>` : ''}`;
+
+/* ---------- speech: British voice for English, German voice for German ---------- */
+let tts = null, voices = [];
+const loadVoices = () => { try { voices = speechSynthesis.getVoices() || []; } catch { voices = []; } };
+if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+const voiceFor = lang => {
+  const want = lang === 'de' ? ['de-de', 'de'] : ['en-gb'];
+  for (const w of want) { const v = voices.find(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith(w)); if (v) return v; }
+  return lang === 'en' ? voices.find(v => /^en/i.test(v.lang || '')) || null : null;
+};
+async function say(text, lang) {
+  if (!text) return;
+  const rate = +S.settings.rate || 0.9;
+  if ('speechSynthesis' in window) {
+    loadVoices();
+    const v = voiceFor(lang);
+    if (v || !tts) {
+      try {
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = lang === 'de' ? 'de-DE' : 'en-GB'; if (v) u.voice = v; u.rate = rate;
+        speechSynthesis.speak(u); return;
+      } catch {}
+    }
+  }
+  if (tts) { try { await tts.speak(text, {language: lang === 'de' ? 'de' : 'en-GB', rate}); } catch {} }
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.lang || 'de'); });
+const sayBtn = (text, lang = 'de') => text ? `<button class="say" data-say="${esc(text)}" data-lang="${lang}" aria-label="تلفظ">${SPEAK}</button>` : '';
+
+/* ---------- storage: local mirror + per-person db ---------- */
+let saveT;
+const saveLocal = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} }, 400); };
+function loadLocal() {
+  try {
+    const o = JSON.parse(localStorage.getItem(LS) || 'null'); if (!o) return;
+    Object.assign(S.cards, o.cards || {}); S.settings = {...DEFAULTS, ...(o.settings || {})};
+    S.log = {d: {}, e: {}, ...(o.log || {})}; S.drill = {...DRILL0(), ...(o.drill || {})};
+    S.prio = {ids: [], e: [], t: 0, ...(o.prio || {})}; S.custom = o.custom || {};
+  } catch {}
+}
+let db = null, uid = null, coll = null, custColl = null, remoteReady = false;
+const exists_ = new Set(), pend = {}, busy = {};
+const bucketOf = k => k[0] === 'u' ? 'bu' : 'ey'.includes(k[0]) ? 'e' + (idOf(k) % 40) : 'b' + Math.floor(idOf(k) / 250);
+const isBucket = id => /^b(\d+|u)$/.test(id) || /^e\d+$/.test(id);
+function fullDoc(id) {
+  if (isBucket(id)) { const c = {}; for (const k in S.cards) if (bucketOf(k) === id) c[k] = S.cards[k]; return {c}; }
+  if (id === 'settings') return {...S.settings};
+  if (id === 'log') return {d: {...S.log.d}, e: {...S.log.e}};
+  if (id === 'drill') { const o = {}; for (const t in DRILL0()) o[t] = {...(S.drill[t] || {})}; return o; }
+  if (id === 'prio') return {ids: [...S.prio.ids], e: [...(S.prio.e || [])], t: S.prio.t};
+  return {};
+}
+function queue(id, merge) { pend[id] = mergeDeep(pend[id] || {}, merge || fullDoc(id)); saveLocal(); flushSoon(); }
+const queueCard = k => queue(bucketOf(k), {c: {[k]: S.cards[k]}});
+function mergeDeep(a, b) { for (const k in b) { if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a[k] && typeof a[k] === 'object' && !Array.isArray(a[k])) a[k] = mergeDeep({...a[k]}, b[k]); else a[k] = b[k]; } return a; }
+let flushT, fails = 0;
+const flushSoon = (ms = 300) => { clearTimeout(flushT); flushT = setTimeout(flush, ms); };
+async function flush() {
+  if (!coll || !remoteReady) return;
+  for (const id of Object.keys(pend)) {
+    if (busy[id]) continue;
+    const merge = pend[id]; delete pend[id]; busy[id] = true;
+    try {
+      const ref = coll.doc(id);
+      if (exists_.has(id)) await ref.update(merge); else { await ref.set(fullDoc(id)); exists_.add(id); }
+      fails = 0; setSync('ok');
+    } catch (e) {
+      pend[id] = mergeDeep(merge, pend[id] || {});
+      if (e && e.code === 'invalid_argument') exists_.delete(id);
+      fails++; setSync(e && e.code === 'quota_exceeded' ? 'full' : 'error');
+      if (e && (e.code === 'revoked' || e.code === 'not_granted')) { remoteReady = false; setSync('local'); }
+    } finally { busy[id] = false; }
+  }
+  if (Object.keys(pend).length && remoteReady) flushSoon(Math.min(30000, 1000 * 2 ** Math.min(fails, 5)));
+}
+function setSync(s) {
+  const el = $('sync'); el.className = s === 'ok' ? 'ok' : s === 'local' ? 'local' : s === 'sync' ? '' : 'error';
+  el.textContent = {ok: 'ذخیره در حساب', local: 'ذخیره روی همین دستگاه', sync: 'همگام‌سازی…', error: 'ذخیره نشد، دوباره تلاش می‌کنم', full: 'فضای ذخیره پر است', slow: 'اتصال کند است'}[s] || s;
+}
+function mergeRemoteDoc(id, data) {
+  let changed = false;
+  if (isBucket(id)) {
+    const push = {};
+    for (const [k, arr] of Object.entries(data.c || {})) {
+      const loc = S.cards[k];
+      if (!loc || mod(arr) > mod(loc)) { S.cards[k] = arr; changed = true; }
+      else if (mod(loc) > mod(arr)) push[k] = loc;
+    }
+    for (const k in S.cards) if (bucketOf(k) === id && !(data.c && k in data.c)) push[k] = S.cards[k];
+    if (Object.keys(push).length) queue(id, {c: push});
+  } else if (id === 'settings') {
+    if ((data.t || 0) > (S.settings.t || 0)) { S.settings = {...DEFAULTS, ...data}; changed = true; }
+    else if ((S.settings.t || 0) > (data.t || 0)) queue('settings');
+  } else if (id === 'prio') {
+    if ((data.t || 0) > (S.prio.t || 0)) { S.prio = {ids: data.ids || [], e: data.e || [], t: data.t}; changed = true; }
+    else if ((S.prio.t || 0) > (data.t || 0)) queue('prio');
+  } else if (id === 'log') {
+    for (const m of ['d', 'e']) for (const [k, v] of Object.entries(data[m] || {})) {
+      const l = S.log[m][k];
+      if (!l) { S.log[m][k] = v; changed = true; }
+      else { const n = Math.max(l.length, v.length), mx = Array.from({length: n}, (_, i) => Math.max(l[i] || 0, v[i] || 0)); if (mx.join() !== l.join()) { S.log[m][k] = mx; changed = true; } }
+    }
+  } else if (id === 'drill') {
+    for (const t in DRILL0()) for (const [k, v] of Object.entries(data[t] || {})) { S.drill[t] = S.drill[t] || {}; if (!(k in S.drill[t])) { S.drill[t][k] = v; changed = true; } }
+  }
+  return changed;
+}
+async function connect() {
+  setSync('sync');
+  try {
+    const [d, u, t] = await Promise.all([window.claude?.use?.('db'), window.claude?.use?.('user'), window.claude?.use?.('tts')]);
+    db = d || null; tts = t || null;
+    uid = u ? await u.id() : null;
+  } catch { db = null; }
+  if (!db || !uid) { setSync('local'); return; }
+  try {
+    coll = db.collection('data/users/' + uid);
+    custColl = db.collection('data/users/' + uid + '/meta/custom');
+  } catch { setSync('local'); return; }
+  const slow = setTimeout(() => { if (!remoteReady) setSync('slow'); }, 10000);
+  coll.onSnapshot(snap => {
+    let changed = false;
+    for (const doc of snap.docs) { exists_.add(doc.id); if (mergeRemoteDoc(doc.id, doc.data() || {})) changed = true; }
+    if (!snap.metadata.fromCache && !remoteReady) {
+      remoteReady = true; clearTimeout(slow); setSync('ok');
+      const ids = new Set(Object.keys(S.cards).map(bucketOf));
+      for (const id of ids) if (!exists_.has(id)) queue(id);
+      for (const id of ['settings', 'prio', 'log', 'drill']) if (!exists_.has(id) && hasLocal(id)) queue(id);
+      flushSoon(50);
+    }
+    if (changed) { saveLocal(); refresh(); }
+  }, () => { clearTimeout(slow); setSync('local'); });
+  custColl.onSnapshot(snap => {
+    if (snap.metadata.fromCache && !snap.size) return;
+    const next = {};
+    for (const doc of snap.docs) next[doc.id] = doc.data();
+    if (!snap.metadata.fromCache) {
+      for (const [id, c] of Object.entries(S.custom)) if (!next[id] && c._local) { next[id] = c; custColl.doc(id).set(stripLocal(c)).catch(() => {}); }
+    }
+    S.custom = next; saveLocal(); refresh();
+  }, () => {});
+}
+const hasLocal = id => id === 'settings' ? !!S.settings.t : id === 'prio' ? S.prio.ids.length + (S.prio.e || []).length > 0 : id === 'log' ? Object.keys(S.log.d).length + Object.keys(S.log.e).length > 0 : Object.values(S.drill).some(m => Object.keys(m || {}).length);
+const stripLocal = c => { const o = {...c}; delete o._local; return o; };
+
+/* ---------- daily counts and automatic daily limit ---------- */
+const AUTO = {de: {on: 'deAuto', cur: 'deCur', adj: 'deAdj', min: 8, max: 20, fixed: 'newPerDay'}, en: {on: 'enAuto', cur: 'enCur', adj: 'enAdj', min: 10, max: 30, fixed: 'enNew'}};
+const LOGM = d => d === 'en' ? 'e' : 'd';
+const limitFor = d => { const a = AUTO[d], s = S.settings; return s[a.on] ? s[a.cur] : s[a.fixed]; };
+function adjustAuto(d) {
+  const a = AUTO[d], s = S.settings, today = dayNum();
+  if (!s[a.on] || s[a.adj] === today) return;
+  const L = S.log[LOGM(d)]; let rev = 0, ok = 0; const recent = [];
+  for (let i = 1; i <= 7; i++) { const x = new Date(); x.setDate(x.getDate() - i); const l = L[dayKey(x)]; if (l && l[0]) { rev += l[0]; ok += l[1]; if (recent.length < 3) recent.push(l[3] || l[0] * 8); } }
+  let cur = s[a.cur] || limitFor(d);
+  if (rev >= 40) {
+    const acc = ok / rev, mins = recent.reduce((x, y) => x + y, 0) / Math.max(1, recent.length) / 60;
+    if (acc >= 0.9 && mins < 30) cur += 5; else if (acc < 0.8 || mins > 30) cur -= 5;
+  }
+  s[a.cur] = Math.max(a.min, Math.min(a.max, cur)); s[a.adj] = today; s.t = Date.now(); queue('settings');
+}
+const introducedToday = d => { const t = dayNum(); let n = 0; for (const k in S.cards) if (k[0] !== 'u' && deckOf(k) === d && S.cards[k][7] === t) n++; return n; };
+function logReview(d, g, isNew, secs) {
+  const m = LOGM(d), k = dayKey(); const l = [...(S.log[m][k] || [])]; while (l.length < 4) l.push(0);
+  l[0]++; if (g > 1) l[1]++; if (isNew) l[2]++; l[3] += Math.round(secs);
+  S.log[m][k] = l; queue('log', {[m]: {[k]: l}});
+}
+const posOK = w => S.settings.pos.includes(w.p);
+const free = k => { const c = S.cards[k]; return !c || !c[0]; };
+function newCandidates(d, limit, excl = new Set()) {
+  const out = [], take = k => { if (out.length < limit && !excl.has(k) && !out.includes(k)) out.push(k); };
+  if (limit <= 0) return out;
+  if (d === 'de') {
+    for (const id of S.prio.ids) if (byId.has(id) && free('f' + id)) take('f' + id);
+    if (S.settings.rev) for (const w of W) { if (out.length >= limit) break; const f = S.cards['f' + w.i]; if (f && f[0] === 2 && f[4] >= 2 && f[2] >= 3 && f[7] !== -1 && free('r' + w.i)) take('r' + w.i); }
+    if (out.length < limit) {
+      let pool = W.filter(w => posOK(w) && free('f' + w.i));
+      if (S.settings.order === 'mix') pool = shuffle(pool);
+      for (const w of pool) { if (out.length >= limit) break; take('f' + w.i); }
+    }
+  } else {
+    for (const id of S.prio.e || []) { const w = EById.get(id); if (w && w.f && free('e' + id)) take('e' + id); }
+    if (S.settings.enRev) for (const w of ECONT) { if (out.length >= limit) break; const f = S.cards['e' + w.i]; if (f && f[0] === 2 && f[4] >= 2 && f[2] >= 3 && f[7] !== -1 && free('y' + w.i)) take('y' + w.i); }
+    const lv = S.settings.enLv;
+    for (const w of ECONT) { if (out.length >= limit) break; if ((w.o || lv.includes(w.lv)) && free('e' + w.i)) take('e' + w.i); }
+  }
+  return out;
+}
+const customNew = d => Object.keys(S.custom).filter(id => (S.custom[id].l === 'de' ? 'de' : 'en') === d && free('u' + id)).map(id => 'u' + id);
+function counts(d) {
+  const eod = endOfToday();
+  let due = 0, known = 0, studied = 0;
+  for (const k in S.cards) {
+    if (deckOf(k) !== d || !exists(k)) continue; const c = S.cards[k];
+    if (!c[0]) continue;
+    if (c[7] === -1) known++; else if (k[0] !== 'u') studied++;
+    if (!studyable(k)) continue;
+    if (c[0] === 1 || c[0] === 3 || c[1] <= eod) due++;
+  }
+  const newLeft = Math.max(0, limitFor(d) - introducedToday(d));
+  return {due, newN: newCandidates(d, newLeft).length + customNew(d).length, known, studied};
+}
+
+/* ---------- views ---------- */
+const VIEWS = ['today', 'drill', 'dict', 'mine', 'prefs'];
+let tab = 'today';
+function show(v) {
+  tab = VIEWS.includes(v) ? v : 'today';
+  for (const x of VIEWS) $('v-' + x).hidden = x !== tab;
+  $('v-triage').hidden = true;
+  for (const a of document.querySelectorAll('#tabs a')) a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  if (tab === 'today') renderToday();
+  if (tab === 'drill') { if (!drill.item || drill.deck !== deck()) setDrill(DRILLS[deck()][0][0]); }
+  if (tab === 'dict') { fillDictFilter(); renderDict(true); }
+  if (tab === 'mine') renderMine();
+  if (tab === 'prefs') renderPrefs();
+}
+addEventListener('hashchange', () => show(location.hash.slice(1)));
+function refresh() {
+  if (!W.length) return;
+  if (session) { $('r-prog').textContent = progText(); return; }
+  if (tab === 'today' && !$('v-today').hidden) renderToday();
+  if (tab === 'mine') renderMine();
+}
+function renderDeck() {
+  const d = deck();
+  for (const b of document.querySelectorAll('#decksw button')) b.setAttribute('aria-pressed', b.dataset.deck === d);
+  $('trio').className = 'trio ' + d;
+  $('q').placeholder = d === 'de' ? 'جست‌وجو به آلمانی، انگلیسی یا فارسی' : 'جست‌وجو به انگلیسی یا فارسی';
+  $('c-lang').value = d;
+}
+for (const b of document.querySelectorAll('#decksw button')) b.onclick = () => {
+  if (deck() === b.dataset.deck) return;
+  S.settings.deck = b.dataset.deck; S.settings.t = Date.now(); queue('settings');
+  renderDeck(); show(tab);
+};
+
+const TILES = {
+  de: `<button data-drill="art"><b class="de"><span class="art-der">der</span> · <span class="art-die">die</span> · <span class="art-das">das</span></b><span>حرف تعریف را حدس بزن</span></button>
+    <button data-drill="pl"><b>شکل جمع</b><span class="de">die Arme · die Bäuche</span></button>
+    <button data-drill="vb"><b class="de">Perfekt</b><span>فعل کمکی و شکل سوم فعل</span></button>`,
+  en: `<button data-drill="ir"><b>فعل‌های بی‌قاعده</b><span class="en">bear · bore · borne</span></button>
+    <button data-drill="mc"><b>از فارسی به انگلیسی</b><span>معنی را ببین، لغت را انتخاب کن</span></button>`
+};
+function renderToday() {
+  const d = deck(); adjustAuto(d);
+  $('tiles').className = 'tiles' + (d === 'en' ? ' two' : ''); $('tiles').innerHTML = TILES[d];
+  const c = counts(d);
+  $('n-due').textContent = fa(c.due); $('n-new').textContent = fa(c.newN);
+  const none = c.due + c.newN === 0;
+  $('start').hidden = none; $('today-done').hidden = !none;
+  $('s-learned').textContent = fa(c.studied); $('s-known').textContent = fa(c.known);
+  const a = AUTO[d];
+  $('auto-note').textContent = S.settings[a.on] ? `حالت خودکار روشن است: امروز تا ${fa(S.settings[a.cur])} لغت جدید. لغت‌هایی که بار اول «آسان» یا «بلدم» بزنی جزو این تعداد حساب نمی‌شوند.` : `سقف ثابت: ${fa(S.settings[a.fixed])} لغت جدید در روز.`;
+  $('n-unseen').textContent = fa(triList().length) + ' لغت مانده';
+  const L = S.log[LOGM(d)];
+  let streak = 0; const x = new Date();
+  if (!(L[dayKey(x)] || [0])[0]) x.setDate(x.getDate() - 1);
+  while ((L[dayKey(x)] || [0])[0] > 0) { streak++; x.setDate(x.getDate() - 1); }
+  $('s-streak').textContent = fa(streak);
+  const days = []; const d2 = new Date(); d2.setDate(d2.getDate() - 6);
+  for (let i = 0; i < 7; i++) { days.push({k: dayKey(d2), wd: d2.toLocaleDateString('fa-IR', {weekday: 'short'})}); d2.setDate(d2.getDate() + 1); }
+  let tot = 0, ok = 0; for (const y of days) { const l = L[y.k]; if (l) { tot += l[0]; ok += l[1]; } }
+  $('s-acc').textContent = tot ? fa(Math.round(ok / tot * 100)) + '٪' : '–';
+  const max = Math.max(1, ...days.map(y => (L[y.k] || [0])[0]));
+  $('week').innerHTML = days.map(y => { const n = (L[y.k] || [0])[0]; return `<div><span>${n ? fa(n) : ''}</span><i style="height:${Math.round(n / max * 80)}%"></i><span>${esc(y.wd)}</span></div>`; }).join('');
+}
+$('tiles').addEventListener('click', e => { const b = e.target.closest('[data-drill]'); if (b) { location.hash = 'drill'; setDrill(b.dataset.drill); } });
+
+/* ---------- review session ---------- */
+let session = null, revealed = false, shownAt = 0;
+function buildSession(d) {
+  const eod = endOfToday();
+  const learn = [], rev = [];
+  for (const k in S.cards) {
+    if (deckOf(k) !== d || !studyable(k)) continue; const c = S.cards[k];
+    if (c[0] === 1 || c[0] === 3) learn.push(k);
+    else if (c[0] === 2 && c[1] <= eod) rev.push(k);
+  }
+  rev.sort((a, b) => S.cards[a][1] - S.cards[b][1]);
+  const fresh = [...newCandidates(d, Math.max(0, limitFor(d) - introducedToday(d))), ...customNew(d)];
+  const main = []; let ni = 0;
+  for (let i = 0; i < rev.length; i++) { main.push(rev[i]); if ((i + 1) % 4 === 0 && ni < fresh.length) main.push(fresh[ni++]); }
+  while (ni < fresh.length) main.push(fresh[ni++]);
+  return {deck: d, main, learn, cur: null, done: 0, hist: []};
+}
+const progText = () => session ? `${fa(session.done)} انجام شد · ${fa(session.main.length + session.learn.length + (session.cur ? 1 : 0))} مانده` : '';
+function startSession() {
+  session = buildSession(deck());
+  if (!session.main.length && !session.learn.length) { session = null; toast('فعلاً کارتی برای مرور نیست.'); return; }
+  $('v-review').hidden = false; document.body.style.overflow = 'hidden';
+  nextCard();
+}
+function endSession(msg) {
+  session = null; $('v-review').hidden = true; document.body.style.overflow = '';
+  if (msg) toast(msg);
+  show(tab);
+}
+function nextCard() {
+  const now = nowSec(), s = session;
+  s.learn.sort((a, b) => S.cards[a][1] - S.cards[b][1]);
+  let k = null;
+  if (s.learn.length && S.cards[s.learn[0]][1] <= now) k = s.learn.shift();
+  else if (s.main.length) k = s.main.shift();
+  else if (s.learn.length) k = s.learn.shift();
+  if (!k) return endSession('آفرین! مرور امروز تمام شد.');
+  s.cur = k; revealed = false; shownAt = Date.now();
+  renderCard();
+  if (S.settings.auto) autoSay(k);
+}
+function autoSay(k) {
+  if (k[0] === 'f') say(headText(keyWord(k)), 'de');
+  else if (k[0] === 'e') say(keyWord(k).w, 'en');
+  else if (k[0] === 'u') { const c = S.custom[k.slice(1)]; if (c) say(c.f, c.l || 'en'); }
+}
+function cardFront(k) {
+  if (k[0] === 'u') {
+    const c = S.custom[k.slice(1)] || {}; const lang = c.l === 'de' ? 'de' : 'en';
+    return `<div class="pos">کارت خودم · ${lang === 'de' ? 'آلمانی' : 'انگلیسی'}</div>
+      <div class="word ${lang}">${esc(c.f)} ${sayBtn(c.f, lang)}</div>
+      ${c.s ? `<div class="sent ${lang}">${esc(c.s)} ${sayBtn(c.s, lang)}</div>` : ''}`;
+  }
+  const w = keyWord(k);
+  if (k[0] === 'e') return `<div class="pos">${esc(enLine(w))}</div>
+    <div class="word en">${esc(w.w)} ${sayBtn(w.w, 'en')}</div>${ipaHTML(w)}
+    ${w.s ? `<div class="sent en">${hl(w.s, w.w)} ${sayBtn(w.s, 'en')}</div>` : ''}`;
+  if (k[0] === 'y') return `<div class="pos">${esc(enPos(w.p))} · انگلیسی‌اش چیست؟</div>
+    <div class="word">${esc(w.f)}</div>${w.fs ? `<div class="sent mute">${esc(w.fs)}</div>` : ''}`;
+  if (k[0] === 'r') return `<div class="pos">${POSNAME[w.p]} · آلمانی‌اش چیست؟</div>
+    <div class="word">${esc(w.f)}</div><div class="en" style="font-size:22px">${esc(w.e)}</div>${w.ei ? `<div class="ipa">/${esc(w.ei)}/</div>` : ''}
+    ${w.fs ? `<div class="sent mute">${esc(w.fs)}</div>` : ''}`;
+  return `<div class="pos">${POSNAME[w.p]}</div>
+    <div class="word de">${headHTML(w)} ${sayBtn(headText(w))}</div>${ipaHTML(w)}
+    ${w.ds ? `<div class="sent de">${esc(w.ds)} ${sayBtn(w.ds)}</div>` : ''}`;
+}
+function enBack(w, withWord) {
+  const parts = [];
+  if (withWord) parts.push(`<div class="word en">${esc(w.w)} ${sayBtn(w.w, 'en')}</div>${ipaHTML(w)}${w.s ? `<div class="sent en">${hl(w.s, w.w)} ${sayBtn(w.s, 'en')}</div>` : ''}`);
+  else parts.push(`<div class="lang fa"><div class="m">${esc(w.f)}</div><div class="s en">${esc(w.d || '')}</div></div>`);
+  if (w.vf) parts.push(`<div class="gram en">${esc(w.vf)}<small>گذشته · اسم مفعول</small></div>`);
+  if (w.g) parts.push(`<div class="gnote"><span class="tag">نکتهٔ گرامری</span>${esc(w.g)}</div>`);
+  if (!withWord && w.fs) parts.push(`<div class="lang fa"><div class="tag">ترجمهٔ جمله</div><div class="s">${esc(w.fs)}</div></div>`);
+  return parts.join('');
+}
+function cardBack(k) {
+  if (k[0] === 'u') {
+    const c = S.custom[k.slice(1)] || {};
+    return `<div class="lang fa"><div class="m">${esc(c.b)}</div>${c.n ? `<div class="custom-note">${esc(c.n)}</div>` : ''}</div>`;
+  }
+  const w = keyWord(k);
+  if (k[0] === 'e') return enBack(w, false);
+  if (k[0] === 'y') return enBack(w, true);
+  const g = gramHTML(w), parts = [];
+  if (k[0] === 'r') parts.push(`<div class="word de">${headHTML(w)} ${sayBtn(headText(w))}</div>${ipaHTML(w)}${w.ds ? `<div class="sent de">${esc(w.ds)} ${sayBtn(w.ds)}</div>` : ''}`);
+  if (g) parts.push(`<div class="gram de">${g}</div>`);
+  if (S.settings.en && k[0] !== 'r') parts.push(`<div class="lang en"><div class="tag">English</div>${enMeanHTML(w)}${w.es ? `<div class="s">${esc(w.es)} ${sayBtn(w.es, 'en')}</div>` : ''}</div>`);
+  if (k[0] === 'r' && w.es) parts.push(`<div class="lang en"><div class="tag">English</div><div class="s">${esc(w.es)} ${sayBtn(w.es, 'en')}</div></div>`);
+  if (S.settings.fa && k[0] !== 'r') parts.push(`<div class="lang fa"><div class="tag">فارسی</div><div class="m">${esc(w.f)}</div>${w.fs ? `<div class="s">${esc(w.fs)}</div>` : ''}</div>`);
+  return parts.join('');
+}
+function renderCard() {
+  const k = session.cur;
+  $('r-card').innerHTML = cardFront(k) + (revealed ? cardBack(k) : '');
+  $('r-prog').textContent = progText();
+  $('r-undo').disabled = !session.hist.length;
+  if (!revealed) { $('r-foot').innerHTML = '<button id="reveal" class="main">نمایش جواب</button>'; return; }
+  const now = nowSec(); const pv = preview(S.cards[k], now, k[0] === 'u');
+  const names = ['دوباره', 'سخت', 'خوب', 'آسان'];
+  $('r-foot').innerHTML = `<div class="row">${pv.map((o, i) => `<button class="g${i + 1}" data-g="${i + 1}"><b>${names[i]}</b><small>${ivlText(o[1] - now)}</small></button>`).join('')}</div>`;
+}
+function reveal() { if (!session || revealed) return; revealed = true; renderCard(); }
+function grade(g) {
+  if (!session || !revealed) return;
+  const k = session.cur, now = nowSec(), prev = S.cards[k];
+  const isNew = !prev || !prev[0];
+  const out = preview(prev, now, k[0] === 'u')[g - 1];
+  let extra = null;
+  if (isNew && g === 4 && k[0] !== 'u') {
+    out[7] = -3; // easy on first sight: does not use up the daily limit, so bring in one more
+    extra = newCandidates(session.deck, 1, new Set([...session.main, ...session.learn, k]))[0] || null;
+    if (extra) session.main.push(extra);
+  }
+  S.cards[k] = out; queueCard(k); logReview(session.deck, g, isNew, Math.min(60, (Date.now() - shownAt) / 1000));
+  session.hist.push({k, prev, g, isNew, extra});
+  if (out[0] === 1 || out[0] === 3) session.learn.push(k);
+  session.done++; session.cur = null;
+  nextCard();
+}
+function undo() {
+  if (!session || !session.hist.length) return;
+  const h = session.hist.pop();
+  if (session.cur) session.main.unshift(session.cur);
+  session.learn = session.learn.filter(x => x !== h.k);
+  if (h.extra) session.main = session.main.filter(x => x !== h.extra);
+  S.cards[h.k] = h.prev ? [...h.prev.slice(0, 8), Date.now()] : blank();
+  queueCard(h.k);
+  const m = LOGM(session.deck), dk = dayKey(); const l = S.log[m][dk] && [...S.log[m][dk]];
+  if (l) { l[0] = Math.max(0, l[0] - 1); if (h.g > 1) l[1] = Math.max(0, l[1] - 1); if (h.isNew) l[2] = Math.max(0, l[2] - 1); S.log[m][dk] = l; queue('log', {[m]: {[dk]: l}}); }
+  session.done = Math.max(0, session.done - 1); session.cur = h.k; revealed = true; renderCard();
+}
+$('start').onclick = startSession;
+$('r-close').onclick = () => endSession();
+$('r-undo').onclick = undo;
+$('r-foot').addEventListener('click', e => { if (e.target.closest('#reveal')) reveal(); const b = e.target.closest('[data-g]'); if (b) grade(+b.dataset.g); });
+$('r-card').addEventListener('click', e => { if (!e.target.closest('button') && !revealed) reveal(); });
+addEventListener('keydown', e => {
+  if (e.target.matches('input,textarea,select')) return;
+  if (session) {
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); revealed ? grade(3) : reveal(); }
+    else if (revealed && '1234'.includes(e.key)) grade(+e.key);
+    else if (e.key === 'z' || e.key === 'Backspace') undo();
+    else if (e.key === 's') autoSay(session.cur);
+    else if (e.key === 'Escape') endSession();
+  } else if (!$('v-drill').hidden) {
+    const n = +e.key; const bs = [...$('d-opts').querySelectorAll('button')];
+    if (n >= 1 && n <= bs.length && !drill.answered) bs[n - 1].click();
+    else if ((e.key === 'Enter' || e.key === ' ') && drill.answered) { e.preventDefault(); nextDrill(); }
+  }
+});
+
+/* ---------- drills ---------- */
+const DRILLS = {de: [['art', 'der / die / das'], ['pl', 'شکل جمع'], ['vb', 'Perfekt']], en: [['ir', 'فعل بی‌قاعده'], ['mc', 'فارسی ← انگلیسی']]};
+const MKEY = {art: 'a', pl: 'p', vb: 'v', ir: 'i', mc: 'm'};
+const drill = {mode: 'art', deck: 'de', item: null, answered: false, right: 0, total: 0, timer: 0};
+const UML = {a: 'ä', o: 'ö', u: 'ü', au: 'äu', A: 'Ä', O: 'Ö', U: 'Ü', Au: 'Äu'};
+function umlaut(s) { const m = [...s.matchAll(/Au|au|[aouAOU]/g)]; if (!m.length) return s; const x = m.at(-1); return s.slice(0, x.index) + UML[x[0]] + s.slice(x.index + x[0].length); }
+function pluralOptions(w) {
+  const b = w.w, ue = /[äöü]/i.test(b) ? b : umlaut(b);
+  const cands = /(ung|heit|keit|schaft|ion|tät|ei|ik|ur|ie)$/.test(b) ? [b + 'e', b + 's', b + 'er', b, b + 'n']
+    : /in$/.test(b) ? [b + 'en', b + 'e', b + 's', b]
+    : b.endsWith('e') ? [b + 'n', b + 's', b + 'r', ue + 'n', b]
+    : /en$/.test(b) ? [b, ue, b + 's', b + 'e']
+    : /(er|el)$/.test(b) ? [b, ue, b + 'n', b + 's', b + 'e']
+    : [b + 'e', b + 'en', b + 'er', ue + 'e', ue + 'er', b + 's', b + 'n', b];
+  return shuffle([w.pl, ...shuffle([...new Set(cands)].filter(x => x !== w.pl)).slice(0, 3)]);
+}
+const wrongPP = pp => /en$/.test(pp) ? pp.replace(/en$/, 't') : /et$/.test(pp) ? pp.replace(/et$/, 'en') : /t$/.test(pp) ? pp.replace(/t$/, 'en') : pp + 't';
+const regEd = b => b.endsWith('e') ? b + 'd' : /[^aeiou]y$/.test(b) ? b.slice(0, -1) + 'ied' : b + 'ed';
+const pools = {};
+function poolFor(mode) {
+  if (!pools[mode]) pools[mode] = mode === 'art' ? W.filter(w => w.p === 'n' && ['der', 'die', 'das'].includes(w.ar))
+    : mode === 'pl' ? W.filter(w => w.p === 'n' && w.pl && !/[ (,/]/.test(w.w + w.pl) && ['der', 'die', 'das'].includes(w.ar))
+    : mode === 'vb' ? W.filter(w => w.p === 'v' && w.pp && !/\//.test(w.pp) && w.pt)
+    : mode === 'ir' ? IRR.map((v, i) => ({i, w: v[0], pt: v[1], pp: v[2], f: v[3]}))
+    : ECONT.filter(w => w.o);
+  let pool = pools[mode];
+  if (S.settings.src === 'seen' && mode !== 'ir') {
+    const pre = mode === 'mc' ? 'e' : 'f';
+    const seen = (mode === 'mc' ? ECONT : pool).filter(w => { const c = S.cards[pre + w.i]; return c && c[0]; });
+    if (seen.length >= 15) pool = seen;
+  }
+  return pool;
+}
+function setDrill(mode) {
+  drill.mode = mode; drill.deck = deck(); drill.right = 0; drill.total = 0; drill.item = null;
+  $('d-seg').innerHTML = DRILLS[drill.deck].map(([m, n]) => `<button data-mode="${m}" aria-pressed="${m === mode}" class="${m === 'vb' || m === 'art' ? 'de' : ''}">${n}</button>`).join('');
+  nextDrill();
+}
+$('d-seg').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) setDrill(b.dataset.mode); });
+function nextDrill() {
+  clearTimeout(drill.timer);
+  const mode = drill.mode, mk = MKEY[mode], miss = S.drill[mk] || {};
+  const pool = poolFor(mode);
+  const missed = Object.keys(miss).filter(id => miss[id] > 0).map(id => pool.find(w => String(w.i) === id)).filter(Boolean);
+  let w = missed.length && Math.random() < 0.35 ? pick(missed) : pick(pool);
+  if (drill.item && w === drill.item && pool.length > 1) w = pick(pool);
+  drill.item = w; drill.answered = false;
+  let q, head, hint, opts, cls = 'four', lang = 'de';
+  if (mode === 'art') { q = 'حرف تعریف؟'; head = esc(w.w); hint = `${esc(w.f)} · <span class="en">${esc(w.e)}</span>`; opts = ['der', 'die', 'das']; cls = 'three'; }
+  else if (mode === 'pl') { q = 'شکل جمع؟'; head = headHTML(w); hint = esc(w.f); opts = pluralOptions(w).map(x => 'die ' + x); }
+  else if (mode === 'vb') { q = 'Perfekt؟'; head = esc(w.w); hint = `${esc(w.f)} · <span class="en">${esc(w.e)}</span>`; const wp = wrongPP(w.pp); opts = shuffle([`hat ${w.pp}`, `ist ${w.pp}`, `hat ${wp}`, `ist ${wp}`]); }
+  else if (mode === 'ir') {
+    lang = 'en'; q = 'گذشته و اسم مفعول؟'; head = esc(w.w); hint = esc(w.f);
+    const ok = `${w.pt} – ${w.pp}`, r = regEd(w.w);
+    const wrong = shuffle([...new Set([`${r} – ${r}`, `${w.pt} – ${w.pt}`, `${w.pp} – ${w.pp}`, `${w.pt} – ${r}`, `${r} – ${w.pp}`])].filter(x => x !== ok)).slice(0, 3);
+    opts = shuffle([ok, ...wrong]);
+  } else {
+    lang = 'en'; q = enPos(w.p) + ' · انگلیسی‌اش کدام است؟'; head = esc(w.f); hint = '';
+    const same = ECONT.filter(x => x !== w && (x.t || []).some(t => (w.t || []).includes(t)));
+    const others = shuffle(same.length >= 3 ? same : ECONT.filter(x => x !== w)).slice(0, 3);
+    drill.mcIds = shuffle([w, ...others]); opts = drill.mcIds.map(x => x.w);
+  }
+  drill.opts = opts; drill.lang = lang;
+  $('d-q').textContent = q; $('d-word').innerHTML = head; $('d-word').className = 'word ' + (mode === 'mc' ? '' : lang); $('d-hint').innerHTML = hint;
+  $('d-opts').className = 'opts ' + cls;
+  $('d-opts').innerHTML = opts.map((o, i) => `<button class="${lang}${mode === 'art' ? ' art-' + o : ''}" data-i="${i}">${esc(o)}</button>`).join('');
+  $('d-explain').innerHTML = ''; $('d-score').textContent = drill.total ? `${fa(drill.right)} از ${fa(drill.total)} درست` : '';
+}
+function correctOpt(i) {
+  const w = drill.item, o = drill.opts[i];
+  if (drill.mode === 'art') return o === w.ar;
+  if (drill.mode === 'pl') return o === 'die ' + w.pl;
+  if (drill.mode === 'vb') return (w.ax === 'hs' ? ['hat', 'ist'] : [auxWord(w.ax)]).some(a => o === `${a} ${w.pp}`);
+  if (drill.mode === 'ir') return o === `${w.pt} – ${w.pp}`;
+  return drill.mcIds[i] === w;
+}
+$('d-opts').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || drill.answered) return;
+  const w = drill.item, i = +b.dataset.i, ok = correctOpt(i);
+  drill.answered = true; drill.total++; if (ok) drill.right++;
+  for (const x of $('d-opts').querySelectorAll('button')) if (correctOpt(+x.dataset.i)) x.classList.add('ok');
+  if (!ok) b.classList.add('no');
+  const m = MKEY[drill.mode], id = String(w.i); S.drill[m] = S.drill[m] || {}; const cur = S.drill[m][id] || 0;
+  const nv = ok ? Math.max(0, cur - 1) : cur + 2;
+  if (nv !== cur) { S.drill[m][id] = nv; queue('drill', {[m]: {[id]: nv}}); }
+  let ex, sayTxt, lang = 'de';
+  if (drill.mode === 'vb') { ex = `${esc(w.w)} · ${esc(w.pt)} · ${esc(auxWord(w.ax))} ${esc(w.pp)}`; sayTxt = `${w.w}, ${w.pt}, ${auxWord(w.ax).split('/')[0]} ${w.pp}`; }
+  else if (drill.mode === 'ir') { ex = `${esc(w.w)} · ${esc(w.pt)} · ${esc(w.pp)}`; sayTxt = `${w.w}, ${w.pt}, ${w.pp}`; lang = 'en'; }
+  else if (drill.mode === 'mc') { ex = `${esc(w.w)} <span class="ipa">${w.ipa ? '/' + esc(w.ipa) + '/' : ''}</span>`; sayTxt = w.w; lang = 'en'; }
+  else { ex = `${headHTML(w)}${w.pl ? ` · <span class="art-die">die</span> ${esc(w.pl)}` : ''}`; sayTxt = headText(w) + (w.pl ? ', die ' + w.pl : ''); }
+  $('d-explain').className = lang; $('d-explain').innerHTML = ex + ' ' + sayBtn(sayTxt, lang);
+  $('d-score').textContent = `${fa(drill.right)} از ${fa(drill.total)} درست`;
+  if (S.settings.auto) say(sayTxt, lang);
+  if (ok) drill.timer = setTimeout(nextDrill, 1400);
+});
+$('d-next').onclick = nextDrill;
+
+/* ---------- triage: known / learn ---------- */
+const tri = {skip: new Set(), hist: [], cur: null};
+function triList() {
+  if (deck() === 'de') return W.filter(w => posOK(w) && !tri.skip.has('f' + w.i) && !S.prio.ids.includes(w.i) && free('f' + w.i));
+  const lv = S.settings.enLv, waiting = new Set(S.prio.e || []);
+  return EW.filter(w => lv.includes(w.lv) && !tri.skip.has('e' + w.i) && !waiting.has(w.i) && free('e' + w.i));
+}
+function openTriage() { for (const x of VIEWS) $('v-' + x).hidden = true; $('v-triage').hidden = false; scrollTo(0, 0); renderTri(); }
+function renderTri() {
+  const d = deck(), list = triList(), w = list[0]; tri.cur = w || null;
+  $('t-prog').textContent = fa(list.length) + ' لغت مانده';
+  $('t-undo').disabled = !tri.hist.length;
+  $('t-know').disabled = $('t-learn').disabled = $('t-skip').disabled = !w;
+  $('t-help').textContent = d === 'de' ? '«بلدم» کارت را کنار می‌گذارد و حدود یک ماه بعد یک بار برای اطمینان نشانش می‌دهد. «یاد بگیرم» آن را جلوی صف لغت‌های جدید می‌گذارد.'
+    : '«بلدم» کارت را کنار می‌گذارد و حدود یک ماه بعد یک بار برای اطمینان نشانش می‌دهد. «یاد بگیرم» آن را جلوی صف می‌گذارد؛ اگر هنوز معنی و جمله ندارد، در تنظیمات فهرستش را کپی کن و برای Claude بفرست.';
+  if (!w) { $('t-card').innerHTML = '<b>همه‌ی لغت‌ها مرتب شدند.</b>'; return; }
+  if (d === 'de') {
+    $('t-card').innerHTML = `<div class="pos">${POSNAME[w.p]}</div><div class="word de">${headHTML(w)} ${sayBtn(headText(w))}</div>${ipaHTML(w)}
+      <div class="en" style="font-size:20px">${esc(w.e)} ${sayBtn(w.e, 'en')}</div>${w.ei ? `<div class="ipa">/${esc(w.ei)}/</div>` : ''}<div style="font-size:20px">${esc(w.f)}</div>
+      ${w.ds ? `<div class="sent de mute" style="margin-top:10px">${esc(w.ds)}</div>` : ''}`;
+    if (S.settings.auto) say(headText(w), 'de');
+  } else {
+    $('t-card').innerHTML = `<div class="pos">${esc(enLine(w))}</div><div class="word en">${esc(w.w)} ${sayBtn(w.w, 'en')}</div>${ipaHTML(w)}
+      ${w.f ? `<div style="font-size:20px;margin-top:8px">${esc(w.f)}</div>` : '<div class="mute small" style="margin-top:8px">معنی و جملهٔ این لغت هنوز اضافه نشده است.</div>'}`;
+    if (S.settings.auto) say(w.w, 'en');
+  }
+}
+function triAct(kind) {
+  const w = tri.cur; if (!w) return; const d = deck(), k = (d === 'de' ? 'f' : 'e') + w.i;
+  tri.hist.push({kind, d, id: w.i, k, prev: S.cards[k]});
+  if (kind === 'know') { S.cards[k] = knownCard(); queueCard(k); }
+  else if (kind === 'learn') { if (d === 'de') S.prio = {...S.prio, ids: [...S.prio.ids, w.i], t: Date.now()}; else S.prio = {...S.prio, e: [...(S.prio.e || []), w.i], t: Date.now()}; queue('prio'); }
+  else tri.skip.add(k);
+  renderTri();
+}
+$('t-know').onclick = () => triAct('know');
+$('t-learn').onclick = () => triAct('learn');
+$('t-skip').onclick = () => triAct('skip');
+$('t-back').onclick = () => show(tab);
+$('t-undo').onclick = () => {
+  const h = tri.hist.pop(); if (!h) return;
+  if (h.kind === 'know') { S.cards[h.k] = h.prev ? [...h.prev.slice(0, 8), Date.now()] : blank(); queueCard(h.k); }
+  else if (h.kind === 'learn') { if (h.d === 'de') S.prio = {...S.prio, ids: S.prio.ids.filter(x => x !== h.id), t: Date.now()}; else S.prio = {...S.prio, e: (S.prio.e || []).filter(x => x !== h.id), t: Date.now()}; queue('prio'); }
+  else tri.skip.delete(h.k);
+  renderTri();
+};
+$('to-triage').onclick = openTriage; $('to-triage2').onclick = openTriage;
+
+/* ---------- dictionary ---------- */
+let dictShown = 60, dictRows = [];
+const norm = s => String(s || '').toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function status(k) { const c = S.cards[k]; if (!c || !c[0]) return ['', 'جدید']; if (c[7] === -1) return ['ck', 'بلد بودم']; if (c[0] === 2) return ['c2', 'در حال مرور']; return ['c1', 'در حال یادگیری']; }
+function fillDictFilter() {
+  const d = deck(), sel = $('qpos'), want = d === 'de'
+    ? [['', 'همه'], ...Object.entries(POSNAME)]
+    : [['', 'همه'], ['c:1', 'دارای معنی و جمله'], ['lv:B1', 'سطح B1'], ['lv:B2', 'سطح B2'], ['lv:C1', 'سطح C1'], ['t:eng', 'مهندسی'], ['t:biz', 'کسب‌وکار'], ['t:col', 'هم‌آیند'], ['t:aca', 'آکادمیک']];
+  if (sel.dataset.deck === d) return;
+  sel.dataset.deck = d; sel.innerHTML = want.map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
+}
+function renderDict(reset) {
+  if (reset) dictShown = 60;
+  const d = deck(), raw = $('q').value.trim(), q = norm(raw), p = $('qpos').value;
+  if (d === 'de') {
+    dictRows = W.filter(w => (!p || w.p === p) && (!q || norm(w.w).includes(q) || norm(w.e).includes(q) || w.f.includes(raw)));
+    if (q) { const rank = w => { const g = norm(w.w); return g === q ? 0 : g.startsWith(q) ? 1 : g.includes(q) ? 2 : norm(w.e).split(/[ ,;()]+/).includes(q) ? 3 : 4; }; dictRows.sort((a, b) => rank(a) - rank(b)); }
+  } else {
+    const [fk, fv] = p ? p.split(':') : ['', ''];
+    dictRows = EW.filter(w => (!fk || (fk === 'lv' ? w.lv === fv : fk === 't' ? (w.t || []).includes(fv) : !!w.f)) && (!q || norm(w.w).includes(q) || (w.f && w.f.includes(raw))));
+    if (q) { const rank = w => { const g = norm(w.w); return g === q ? 0 : g.startsWith(q) ? 1 : 2; }; dictRows.sort((a, b) => rank(a) - rank(b)); }
+  }
+  $('dict-count').textContent = fa(dictRows.length) + ' واژه';
+  $('dict-list').innerHTML = dictRows.slice(0, dictShown).map(w => {
+    if (d === 'de') { const [c, t] = status('f' + w.i); return `<li><button data-id="${w.i}"><span class="de">${headHTML(w)}</span><span class="chip ${c}">${t}</span><span class="mean"><span class="en">${esc(w.e)}</span> · ${esc(w.f)}</span></button></li>`; }
+    const [c, t] = status('e' + w.i);
+    return `<li><button data-id="${w.i}"><span class="en">${esc(w.w)}</span><span class="chip ${c}">${t}</span><span class="mean">${w.f ? esc(w.f) : esc(enLine(w))}</span></button></li>`;
+  }).join('');
+  $('dict-more').hidden = dictRows.length <= dictShown;
+}
+let qT; $('q').addEventListener('input', () => { clearTimeout(qT); qT = setTimeout(() => renderDict(true), 150); });
+$('qpos').onchange = () => renderDict(true);
+$('dict-more').onclick = () => { dictShown += 100; renderDict(false); };
+$('dict-list').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) openWord(+b.dataset.id); });
+function openWord(id) {
+  const d = deck(), k = (d === 'de' ? 'f' : 'e') + id, w = keyWord(k), [, t] = status(k), c = S.cards[k];
+  const due = c && c[0] && c[7] !== -1 ? `<div class="mute small">مرور بعدی: ${ivlText(Math.max(60, c[1] - nowSec()))} دیگر</div>` : '';
+  const acts = `<div class="acts"><button data-act="learn" data-key="${k}">یاد بگیرم</button><button data-act="know" data-key="${k}">بلدم</button><button data-act="reset" data-key="${k}">از نو</button><button data-act="close">بستن</button></div>`;
+  if (d === 'de') openSheet(`<div class="pos">${POSNAME[w.p]} · ${t}</div><div class="word de">${headHTML(w)} ${sayBtn(headText(w))}</div>${ipaHTML(w)}
+    ${w.ds ? `<div class="sent de">${esc(w.ds)} ${sayBtn(w.ds)}</div>` : ''}
+    ${gramHTML(w) ? `<div class="gram de">${gramHTML(w)}</div>` : ''}
+    <div class="lang en"><div class="tag">English</div>${enMeanHTML(w)}${w.es ? `<div class="s">${esc(w.es)} ${sayBtn(w.es, 'en')}</div>` : ''}</div>
+    <div class="lang fa"><div class="tag">فارسی</div><div class="m">${esc(w.f)}</div>${w.fs ? `<div class="s">${esc(w.fs)}</div>` : ''}</div>${due}${acts}`);
+  else openSheet(`<div class="pos">${esc(enLine(w))} · ${t}</div><div class="word en">${esc(w.w)} ${sayBtn(w.w, 'en')}</div>${ipaHTML(w)}
+    ${w.f ? `${w.s ? `<div class="sent en">${hl(w.s, w.w)} ${sayBtn(w.s, 'en')}</div>` : ''}${enBack(w, false)}` : '<div class="mute">معنی و جملهٔ این لغت هنوز اضافه نشده است. اگر «یاد بگیرم» را بزنی، در فهرست انتظار تنظیمات قرار می‌گیرد.</div>'}${due}${acts}`);
+}
+function openSheet(html) { $('sheet-box').innerHTML = html; $('sheet').hidden = false; const f = $('sheet-box').querySelector('[data-act]'); f && f.focus(); }
+const closeSheet = () => { $('sheet').hidden = true; };
+$('sheet').addEventListener('click', e => {
+  if (e.target === $('sheet')) return closeSheet();
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act, k = b.dataset.key || '';
+  if (act === 'close') return closeSheet();
+  if (act === 'learn') {
+    const id = idOf(k);
+    if (k[0] === 'f') { if (!S.prio.ids.includes(id)) S.prio = {...S.prio, ids: [id, ...S.prio.ids], t: Date.now()}; }
+    else if (!(S.prio.e || []).includes(id)) S.prio = {...S.prio, e: [id, ...(S.prio.e || [])], t: Date.now()};
+    queue('prio');
+    if (S.cards[k] && S.cards[k][7] === -1) { S.cards[k] = blank(); queueCard(k); }
+    toast(k[0] === 'e' && !keyWord(k).f ? 'به فهرست انتظار اضافه شد.' : 'به ابتدای صف لغت‌های جدید رفت.');
+  }
+  if (act === 'know') { S.cards[k] = knownCard(); queueCard(k); toast('کنار گذاشته شد؛ حدود یک ماه بعد یک بار برمی‌گردد.'); }
+  if (act === 'reset') { S.cards[k] = blank(); queueCard(k); toast('دوباره جدید شد.'); }
+  if (act === 'del') delCustom(b.dataset.cid);
+  if (act === 'wipe') wipe();
+  closeSheet(); if (tab === 'dict') renderDict(false);
+});
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
+
+/* ---------- my cards ---------- */
+$('mine-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const c = {l: $('c-lang').value, f: $('c-front').value.trim(), b: $('c-back').value.trim(), s: $('c-sent').value.trim(), n: $('c-note').value.trim(), t: Date.now()};
+  if (!c.f || !c.b) return;
+  const id = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  S.custom[id] = remoteReady ? c : {...c, _local: 1}; saveLocal();
+  if (remoteReady && custColl) { try { await custColl.doc(id).set(c); } catch { S.custom[id] = {...c, _local: 1}; saveLocal(); } }
+  for (const f of ['c-front', 'c-back', 'c-sent', 'c-note']) $(f).value = '';
+  $('c-front').focus(); toast('کارت اضافه شد.'); renderMine();
+});
+function renderMine() {
+  const ids = Object.keys(S.custom).sort((a, b) => (S.custom[b].t || 0) - (S.custom[a].t || 0));
+  $('mine-h').textContent = `کارت‌های من (${fa(ids.length)})`;
+  $('mine-list').innerHTML = ids.length ? ids.map(id => { const c = S.custom[id]; const lang = c.l === 'de' ? 'de' : 'en'; return `<li><div><div class="${lang}" style="font-weight:600">${esc(c.f)}</div><div class="mute small">${esc(c.b)}</div></div>${sayBtn(c.f, lang)}<button data-del="${esc(id)}">حذف</button></li>`; }).join('') : '<li class="mute">هنوز کارتی نساخته‌ای.</li>';
+}
+$('mine-list').addEventListener('click', e => {
+  const b = e.target.closest('[data-del]'); if (!b) return;
+  const c = S.custom[b.dataset.del];
+  openSheet(`<p>کارت «<span dir="auto">${esc(c && c.f)}</span>» حذف شود؟</p><div class="acts"><button data-act="del" data-cid="${esc(b.dataset.del)}" style="border-color:var(--bad);color:var(--bad)">حذف</button><button data-act="close">نه</button></div>`);
+});
+async function delCustom(id) {
+  delete S.custom[id]; saveLocal(); renderMine();
+  if (custColl && remoteReady) { try { await custColl.doc(id).delete(); } catch {} }
+}
+
+/* ---------- settings ---------- */
+function renderPrefs() {
+  const s = S.settings;
+  $('p-new').value = s.newPerDay; $('p-rev').checked = s.rev; $('p-order').value = s.order; $('p-auto').checked = s.auto;
+  $('p-rate').value = String(s.rate); $('p-en').checked = s.en; $('p-fa').checked = s.fa; $('p-src').value = s.src;
+  $('p-deauto').checked = s.deAuto; $('p-enauto').checked = s.enAuto; $('p-ennew').value = s.enNew; $('p-enrev').checked = s.enRev;
+  $('p-new-note').textContent = s.deAuto ? `حالت خودکار روشن است (امروز ${fa(s.deCur)})` : 'وقتی حالت خودکار خاموش است';
+  $('p-enauto-note').textContent = `بین ۱۰ تا ۳۰، بسته به درصد درست و حجم مرور${s.enAuto ? ` (امروز ${fa(s.enCur)})` : ''}`;
+  $('p-pos').innerHTML = Object.entries(POSNAME).map(([k, n]) => `<label><input type="checkbox" value="${k}" ${s.pos.includes(k) ? 'checked' : ''}>${n}</label>`).join('');
+  $('p-enlv').innerHTML = ['B1', 'B2', 'C1'].map(l => `<label><input type="checkbox" value="${l}" ${s.enLv.includes(l) ? 'checked' : ''}>${l}</label>`).join('');
+  const wait = (S.prio.e || []).filter(id => { const w = EById.get(id); return w && !w.f; });
+  $('p-wait-note').textContent = wait.length ? `${fa(wait.length)} لغت. فهرست را کپی کن و برای Claude بفرست تا معنی و جمله اضافه کند.` : 'فعلاً لغتی در فهرست انتظار نیست.';
+  $('b-wait').disabled = !wait.length;
+  $('backup').value = '';
+}
+function savePrefs() {
+  const s = S.settings;
+  s.newPerDay = Math.max(0, Math.min(100, Math.round(+$('p-new').value || 0)));
+  s.enNew = Math.max(0, Math.min(100, Math.round(+$('p-ennew').value || 0)));
+  s.rev = $('p-rev').checked; s.order = $('p-order').value; s.auto = $('p-auto').checked; s.rate = +$('p-rate').value;
+  s.en = $('p-en').checked; s.fa = $('p-fa').checked; s.src = $('p-src').value;
+  if ($('p-deauto').checked && !s.deAuto) { s.deCur = s.newPerDay || 10; s.deAdj = dayNum(); }
+  if ($('p-enauto').checked && !s.enAuto) { s.enCur = s.enNew || 20; s.enAdj = dayNum(); }
+  s.deAuto = $('p-deauto').checked; s.enAuto = $('p-enauto').checked; s.enRev = $('p-enrev').checked;
+  const pos = [...$('p-pos').querySelectorAll('input:checked')].map(x => x.value); s.pos = pos.length ? pos : DEFAULTS.pos;
+  const lv = [...$('p-enlv').querySelectorAll('input:checked')].map(x => x.value); s.enLv = lv.length ? lv : DEFAULTS.enLv;
+  s.t = Date.now(); queue('settings'); renderPrefs();
+}
+$('v-prefs').addEventListener('change', e => { if (e.target.id !== 'backup') savePrefs(); });
+$('b-wait').onclick = async () => {
+  const txt = (S.prio.e || []).map(id => EById.get(id)).filter(w => w && !w.f).map(w => w.w).join('\n');
+  try { await navigator.clipboard.writeText(txt); toast('فهرست کپی شد.'); } catch { $('backup').value = txt; $('backup').select(); toast('فهرست در کادر پشتیبان است؛ کپی‌اش کن.'); }
+};
+const backupText = () => JSON.stringify({v: 2, cards: S.cards, settings: S.settings, log: S.log, drill: S.drill, prio: S.prio, custom: S.custom});
+$('b-file').onclick = () => {
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([backupText()], {type: 'application/json'}));
+  a.download = `wortschatz-backup-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  try { localStorage.setItem(LS + '-lastbackup', String(Date.now())); } catch {}
+  toast('فایل پشتیبان ذخیره شد.');
+};
+$('b-open').onclick = () => $('b-input').click();
+$('b-input').onchange = async () => {
+  const f = $('b-input').files[0]; if (!f) return;
+  try { $('backup').value = await f.text(); $('b-load').click(); } catch { toast('فایل خوانده نشد.'); }
+  $('b-input').value = '';
+};
+$('b-copy').onclick = async () => {
+  const data = backupText();
+  $('backup').value = data;
+  try { await navigator.clipboard.writeText(data); toast('پشتیبان کپی شد.'); } catch { $('backup').select(); toast('متن را انتخاب کن و کپی کن.'); }
+};
+$('b-load').onclick = () => {
+  let o; try { o = JSON.parse($('backup').value); } catch { return toast('متن پشتیبان درست نیست.'); }
+  if (!o || !o.cards) return toast('متن پشتیبان درست نیست.');
+  for (const [k, arr] of Object.entries(o.cards)) if (Array.isArray(arr) && mod(arr) > mod(S.cards[k])) S.cards[k] = arr;
+  const ids = new Set(Object.keys(S.cards).map(bucketOf)); for (const id of ids) queue(id);
+  if (o.settings) { S.settings = {...DEFAULTS, ...o.settings, t: Date.now()}; queue('settings'); }
+  if (o.prio) { S.prio = {ids: o.prio.ids || [], e: o.prio.e || [], t: Date.now()}; queue('prio'); }
+  if (o.custom) for (const [id, c] of Object.entries(o.custom)) if (!S.custom[id]) { S.custom[id] = {...c, _local: 1}; if (custColl && remoteReady) custColl.doc(id).set(stripLocal(c)).then(() => { S.custom[id] = stripLocal(S.custom[id]); }).catch(() => {}); }
+  saveLocal(); renderPrefs(); toast('پشتیبان بازگردانی شد.');
+};
+$('b-reset').onclick = () => openSheet(`<p><b>همه‌ی پیشرفت ${deck() === 'de' ? 'آلمانی' : 'انگلیسی'} پاک شود؟</b><br>همه‌ی کارت‌های این زبان دوباره جدید می‌شوند. کارت‌های خودت، زبان دیگر و تنظیمات می‌مانند. اگر مطمئن نیستی، اول از بخش پشتیبان یک نسخه کپی کن.</p><div class="acts"><button data-act="wipe" style="border-color:var(--bad);color:var(--bad)">بله، پاک کن</button><button data-act="close">نه</button></div>`);
+function wipe() {
+  const d = deck();
+  for (const k in S.cards) if (k[0] !== 'u' && deckOf(k) === d) S.cards[k] = blank();
+  const ids = new Set(Object.keys(S.cards).filter(k => deckOf(k) === d).map(bucketOf)); for (const id of ids) queue(id);
+  S.prio = d === 'de' ? {...S.prio, ids: [], t: Date.now()} : {...S.prio, e: [], t: Date.now()}; queue('prio');
+  toast('پیشرفت پاک شد.');
+}
+
+/* ---------- export + hot reload ---------- */
+addEventListener('claude:export', e => e.detail.setRows('#dict-list', deck() === 'de'
+  ? W.map(w => ({German: headText(w), Type: POSNAME[w.p], English: w.e, Persian: w.f, Status: status('f' + w.i)[1]}))
+  : EW.map(w => ({English: w.w, Pronunciation: w.ipa || '', Level: w.lv, Persian: w.f || '', Status: status('e' + w.i)[1]}))));
+window.claude?.hot?.snapshot?.(() => ({tab, q: $('q').value, form: Object.fromEntries(['c-lang', 'c-front', 'c-back', 'c-sent', 'c-note'].map(i => [i, $(i).value]))}));
+
+/* ---------- boot ---------- */
+const TOTAL = 1396620 + 4252767;
+let got = 0;
+async function loadJSON(url) {
+  const res = await fetch(url);
+  const reader = res.body && res.body.getReader ? res.body.getReader() : null;
+  if (!reader) return res.json();
+  const chunks = []; let n = 0;
+  for (;;) {
+    const {done, value} = await reader.read(); if (done) break;
+    chunks.push(value); n += value.length; got += value.length;
+    $('load-bar').style.width = Math.min(100, got / TOTAL * 100) + '%';
+    $('load-msg').textContent = `در حال بارگذاری واژه‌ها… ${fa(Math.round(got / 1024))} کیلوبایت`;
+  }
+  const buf = new Uint8Array(n); let o = 0; for (const c of chunks) { buf.set(c, o); o += c.length; }
+  return JSON.parse(new TextDecoder().decode(buf));
+}
+async function start(data) {
+  loadLocal();
+  try { [W, EW] = await Promise.all([loadJSON('words.json'), loadJSON('en.json')]); }
+  catch { $('load-msg').textContent = 'بارگذاری واژه‌ها نشد. صفحه را دوباره باز کن.'; return; }
+  byId = new Map(W.map(w => [w.i, w])); EById = new Map(EW.map(w => [w.i, w]));
+  ECONT = EW.filter(w => w.f).sort((a, b) => (a.o || 1e9) - (b.o || 1e9));
+  $('loading').hidden = true;
+  if (data && data.form) for (const [i, v] of Object.entries(data.form)) if ($(i) && v) $(i).value = v;
+  if (data && data.q) $('q').value = data.q;
+  renderDeck();
+  show(location.hash.slice(1) || (data && data.tab) || 'today');
+  connect();
+}
+if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+try { navigator.storage?.persist?.(); } catch {}
+const hot = window.claude?.hot;
+if (hot && hot.ready) hot.ready(start); else start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>
